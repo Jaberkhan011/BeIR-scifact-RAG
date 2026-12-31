@@ -2,11 +2,28 @@
 
 import argparse
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _resolve_eval_root(raw_value):
+    if raw_value is None:
+        return PROJECT_ROOT / "evaluation_results"
+
+    value = str(raw_value).strip()
+    if not value:
+        return PROJECT_ROOT / "evaluation_results"
+
+    path = Path(value)
+    if path.is_absolute():
+        return path
+
+    return PROJECT_ROOT / path
 
 
 def main():
@@ -19,9 +36,10 @@ def main():
     parser.add_argument(
         "--evaluation-root",
         type=Path,
-        default=Path(os.getenv("EVALUATION_ROOT", "evaluation_results")),
+        default=_resolve_eval_root(os.getenv("EVALUATION_ROOT")),
     )
     args = parser.parse_args()
+    args.evaluation_root = _resolve_eval_root(args.evaluation_root)
 
     summaries = []
     script = Path(__file__).with_name("run.py")

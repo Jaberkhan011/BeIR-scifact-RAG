@@ -19,7 +19,8 @@ venv/
 
 # Local datasets, vector databases, caches, and benchmark output
 datasets/
-src/beir_scifact_rag/retrieval_db/
+artifacts/indexes/
+src/knowledge_base/
 evaluation_results/*
 !evaluation_results/scifact/
 !evaluation_results/scifact/*
