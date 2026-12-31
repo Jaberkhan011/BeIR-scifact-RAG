@@ -1,1 +1,0 @@
-"""BEIR dataset download utilities."""
