@@ -2,7 +2,7 @@
 .env
 .env.*
 !.env.example
-
+.docs
 # Python
 __pycache__/
 *.py[cod]
@@ -28,3 +28,4 @@ evaluation_results/*
 next.md
 steps.md
 .DS_Store
+artifacts
